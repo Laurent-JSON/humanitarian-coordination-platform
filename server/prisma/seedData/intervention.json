@@ -1,0 +1,101 @@
+[
+  {
+    "title": "Soins mobiles",
+    "description": "Déploiement de cliniques mobiles pour soigner les déplacés dans les zones isolées de Drodro et Kagaba.",
+    "status": "ongoing",
+    "priority": "haute",
+    "tags": "santé, mobile, UNHCR",
+    "startDate": "2024-02-15T00:00:00Z",
+    "endDate": "2024-07-30T00:00:00Z",
+    "projectId": 1,
+    "zoneId": 2
+  },
+  {
+    "title": "Dépistage MAS",
+    "description": "Campagne de dépistage de la malnutrition aiguë sévère dans les camps de déplacés à Fataki et Blukwa.",
+    "status": "ongoing",
+    "priority": "élevée",
+    "tags": "nutrition, enfants, UNHCR",
+    "startDate": "2024-01-20T00:00:00Z",
+    "endDate": "2024-06-15T00:00:00Z",
+    "projectId": 1,
+    "zoneId": 5
+  },
+  {
+    "title": "Réintégration Komanda",
+    "description": "Soutien au retour des déplacés dans le village de Komanda avec construction d’abris temporaires.",
+    "status": "completed",
+    "priority": "moyenne",
+    "tags": "abris, retour, UNHCR",
+    "startDate": "2023-09-01T00:00:00Z",
+    "endDate": "2024-01-15T00:00:00Z",
+    "projectId": 2,
+    "zoneId": 4
+  },
+  {
+    "title": "Chirurgie urgence",
+    "description": "Prise en charge chirurgicale d'urgence dans les camps de Bunia et Blukwa.",
+    "status": "ongoing",
+    "priority": "critique",
+    "tags": "MSF, chirurgie, trauma",
+    "startDate": "2024-01-10T00:00:00Z",
+    "endDate": "2024-06-10T00:00:00Z",
+    "projectId": 3,
+    "zoneId": 1
+  },
+  {
+    "title": "Appui clinique Fataki",
+    "description": "Appui à la clinique de Fataki avec médicaments essentiels et formation du personnel.",
+    "status": "ongoing",
+    "priority": "élevée",
+    "tags": "santé, MSF, appui structure",
+    "startDate": "2024-03-05T00:00:00Z",
+    "endDate": "2024-09-01T00:00:00Z",
+    "projectId": 3,
+    "zoneId": 5
+  },
+  {
+    "title": "Soins Nyankunde",
+    "description": "Consultations générales et pédiatriques dans la communauté hôte de Nyankunde.",
+    "status": "ongoing",
+    "priority": "haute",
+    "tags": "pédiatrie, MSF, consultations",
+    "startDate": "2024-02-20T00:00:00Z",
+    "endDate": "2024-08-15T00:00:00Z",
+    "projectId": 3,
+    "zoneId": 7
+  },
+  {
+    "title": "NFI Aveba",
+    "description": "Distribution de kits NFI pour les familles retournées dans le village d’Aveba.",
+    "status": "completed",
+    "priority": "moyenne",
+    "tags": "NFI, PAM, retour",
+    "startDate": "2023-12-01T00:00:00Z",
+    "endDate": "2024-03-10T00:00:00Z",
+    "projectId": 4,
+    "zoneId": 18
+  },
+  {
+    "title": "Vivres Zumbe",
+    "description": "Distribution mensuelle de vivres aux ménages déplacés du site de Zumbe.",
+    "status": "ongoing",
+    "priority": "élevée",
+    "tags": "vivres, PAM, distribution",
+    "startDate": "2024-01-15T00:00:00Z",
+    "endDate": "2024-12-31T00:00:00Z",
+    "projectId": 5,
+    "zoneId": 16
+  },
+  {
+    "title": "Cantines scolaires",
+    "description": "Fourniture de repas scolaires aux enfants déplacés dans la communauté hôte de Tchomia.",
+    "status": "ongoing",
+    "priority": "élevée",
+    "tags": "nutrition, école, PAM",
+    "startDate": "2024-03-01T00:00:00Z",
+    "endDate": "2024-12-20T00:00:00Z",
+    "projectId": 5,
+    "zoneId": 3
+  }
+]

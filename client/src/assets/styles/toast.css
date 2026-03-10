@@ -1,0 +1,260 @@
+.toasts-isolated-wrapper {
+  position: fixed;
+  top: 20px;
+  right: 10px;
+  z-index: 2000;
+  font-family: 'Inter', sans-serif;
+  /* Reset partiel pour éviter l'héritage */
+  font-size: initial;
+  line-height: initial;
+  color: initial;
+  @apply text-sm;
+}
+
+.toasts-isolated-wrapper.dark {
+  --toast-color: #ffffff;
+  --toast-background-color: #22242f;
+}
+
+.toasts-isolated-wrapper.light {
+  --toast-color: #151111; /* Couleur de texte principale du mode light */
+  --toast-background-color: #ffffff; /* Fond blanc comme la boîte du mode light */
+  --toast-border: 1px solid #e5e7eb; /* Bordure subtile pour le light mode */
+  --toast-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Ombre légère pour la profondeur */
+}
+
+/* Le reste de votre CSS existant reste inchangé */
+.toast {
+  padding: 10px;
+  color: var(--toast-color);
+  margin-bottom: 10px;
+  width: 400px;
+  display: grid;
+  grid-template-columns: 70px 1fr 70px;
+  border-radius: 5px;
+  --color: #0abf30;
+  background-image: linear-gradient(
+    to right, #0abf3055, var(--toast-background-color) 30%
+  );
+  animation: show 0.3s ease 1 forwards;
+}
+
+.toasts-wrapper.dark {
+  --toast-color: #ffffff;
+  --toast-background-color: #22242f;
+  --toast-border: none;
+  --toast-shadow: none;
+}
+
+.toasts-wrapper.light {
+  --toast-color: #151111; /* Couleur de texte principale du mode light */
+  --toast-background-color: #ffffff; /* Fond blanc */
+  --toast-border: 1px solid #e5e7eb; /* Bordure subtile */
+  --toast-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Ombre légère */
+}
+
+.toasts-wrapper {
+  position: fixed;
+  top: 20px;
+  right: 10px;
+  z-index: 200;
+}
+
+@media (max-width: 500px) {
+  .toasts-wrapper {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.toast {
+  padding: 10px;
+  color: var(--toast-color);
+  margin-bottom: 10px;
+  width: 400px;
+  display: grid;
+  grid-template-columns: 70px 1fr 70px;
+  border-radius: 5px;
+  --color: #0abf30;
+  background-image: linear-gradient(
+    to right, #0abf3055, var(--toast-background-color) 30%
+  );
+  animation: show 0.3s ease 1 forwards;
+  border: var(--toast-border, none);
+  box-shadow: var(--toast-shadow, none);
+}
+
+@media (max-width: 500px) {
+  .toast {
+    width: 380px;
+    animation: showSmallcreens 0.3s ease 1 forwards;
+  }
+}
+
+.toast .content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.toast-icon-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.toast-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--color);
+}
+
+.toast-close-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.toast-close-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--toast-color);
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.toast-close-button:hover .toast-close-icon {
+  opacity: 1;
+}
+
+/* Modifiez cette règle existante */
+.toast span {
+  color: var(--toast-color);
+  opacity: 0.6;
+}
+
+.toast .title {
+  font-size: x-large;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+
+@keyframes show {
+  0% {
+    transform: translate(100%);
+  }
+  40% {
+    transform: translate(-5%);
+  }
+  80% {
+    transform: translate(0%);
+  }
+  100% {
+    transform: translate(-10%);
+  }
+}
+
+@keyframes showSmallcreens {
+  0% {
+    transform: translate(100%);
+  }
+  25% {
+    transform: translate(-5%);
+  }
+  50% {
+    transform: translate(0%);
+  }
+  60% {
+    transform: translate(-10%);
+  }
+  80% {
+    transform: translate(-5%);
+  }
+  100% {
+    transform: translate(0%);
+  }
+}
+
+.toast::before {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background-color: var(--color);
+  width: 100%;
+  height: 3px;
+  content: '';
+  box-shadow: 0 0 10px var(--color);
+  animation: timeOut 7s linear 1 forwards;
+}
+
+@keyframes timeOut {
+  to {
+    width: 0;
+  }
+}
+
+.toast.error {
+  --color: #f24d4c;
+  background-image: linear-gradient(
+    to right, #f24d4c55, var(--toast-background-color) 30%
+  );
+}
+
+.toast.warning {
+  --color: #e9bd0c;
+  background-image: linear-gradient(
+    to right, #e9bd0c55, var(--toast-background-color) 30%
+  );
+}
+
+.toast.info {
+  --color: #3498db;
+  background-image: linear-gradient(
+    to right, #3498db55, var(--toast-background-color) 30%
+  );
+}
+
+/* Styles spécifiques pour le light mode */
+.toasts-wrapper.light .toast {
+  background-image: linear-gradient(
+    to right, 
+    rgba(10, 191, 48, 0.2),  /* Version plus subtile du dégradé pour light mode */
+    var(--toast-background-color) 20%
+  );
+}
+
+.toasts-wrapper.light .toast.error {
+  background-image: linear-gradient(
+    to right, 
+    rgba(242, 77, 76, 0.2), 
+    var(--toast-background-color) 20%
+  );
+}
+
+.toasts-wrapper.light .toast.warning {
+  background-image: linear-gradient(
+    to right, 
+    rgba(233, 189, 12, 0.2), 
+    var(--toast-background-color) 20%
+  );
+}
+
+.toasts-wrapper.light .toast.info {
+  background-image: linear-gradient(
+    to right, 
+    rgba(52, 152, 219, 0.2), 
+    var(--toast-background-color) 20%
+  );
+}
+
+/* Ajustement de l'opacité du texte secondaire pour light mode */
+.toasts-wrapper.light .toast span {
+  opacity: 0.7; /* Légèrement plus visible en light mode */
+}

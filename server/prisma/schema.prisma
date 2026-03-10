@@ -1,0 +1,307 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+// Prisma schema file for DRC-AidMapper - Humanitarian Coordination Platform
+// Designed for Ituri crisis response optimization
+// Uses PostgreSQL with PostGIS extension for geospatial capabilities
+
+// Data source and client generator configuration
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+generator erd {
+  provider = "prisma-erd-generator"
+  // Optional: Customize output path
+  // output = "./docs/erd.svg" 
+  // Optional: Generate only tables without attributes
+  // tableOnly = true 
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+// ---------- ENUMS ----------
+
+// Defines user access levels within the platform
+enum Role {
+  user // Read-only (Basic access - NGO field workers)
+  manager // CRUD on owned projects + read others
+  admin // CRUD on all org projects
+  superadmin // Full system access, CRUD on all organisations
+}
+
+// Classification of geographical zones for interventions
+enum ZoneType {
+  site // Temporary settlement sites
+  camp // Official displacement camps
+  community // Villages or urban communities
+}
+
+// Lifecycle stages of humanitarian interventions
+enum InterventionStatus {
+  planned // In planning phase
+  ongoing // Currently being implemented
+  completed // Successfully finished
+  under_review // Intervention en pause ou en réévaluation
+}
+
+// Priority classification system for interventions
+enum PriorityLevel {
+  emergency // Immediate life-saving response (24-48h)  
+  critical // Severe needs, urgent action required (3-7 days)  
+  high // Significant risks, needs attention (1-2 weeks)  
+  medium // Important but not life-threatening (2-4 weeks)  
+  low // Stable situation, long-term support (no urgency)  
+}
+
+// Notification types for system communication
+enum NotificationType {
+  DUPLICATION_WARNING // Alert about potential intervention overlaps
+  NEW_INTERVENTION // Notification about new planned actions
+  DATA_UPDATE // Important data changes
+  SYSTEM_ALERT // Platform-wide announcements
+}
+
+// Organization type classification
+enum OrganizationType {
+  COORDINATOR // OCHA, clusters sectoriels
+  IMPLEMENTER // ONG locales et internationales
+  DONOR // Bailleurs de fonds
+  GOVERNMENT // Autorités locales
+}
+
+// organisation Status.
+enum OrgStatus {
+  active
+  suspended
+}
+
+enum SecurityLevel {
+  unknown
+  secure
+  moderate
+  high_risk
+  no_access
+}
+
+enum AccessibilityStatus {
+  unknown
+  fully_accessible
+  partially_accessible
+  inaccessible
+}
+
+// ---------- MODELS ----------
+
+// User authentication credentials and access control
+model UserCredential {
+  id             Int       @id @default(autoincrement())
+  email          String    @unique // Login email (unique identifier)
+  username       String    @unique // Display name
+  password       String // Hashed password (bcrypt)
+  role           Role // Access level
+  refreshToken   String? // JWT refresh token
+  lastLogin      DateTime? // Last successful login timestamp
+  failedAttempts Int       @default(0) // Failed login counter
+  isLocked       Boolean   @default(false) // Account lock status
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  // RELATIONSHIP ANALYSIS:
+  // One-to-one with UserProfile (a credential has exactly one profile)
+  profile UserProfile?
+}
+
+// Extended user information and personal details
+model UserProfile {
+  id                Int      @id @default(autoincrement())
+  fullName          String? // Complete name for official documents
+  phone             String? // Contact number
+  address           String? // Physical address
+  profilePictureUrl String? // Avatar image URL
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  // RELATIONSHIP ANALYSIS:
+  // Each profile belongs to one organization
+  organizationId Int
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  // Each profile is linked to exactly one credential
+  userCredentialId Int            @unique
+  userCredential   UserCredential @relation(fields: [userCredentialId], references: [id])
+
+  // Managed projects (if role=manager)
+  managedProjects Project[] @relation("ProjectOwner")
+
+  // A user can upload multiple attachments
+  attachmentsUploaded Attachment[]
+
+  // A user can receive multiple notifications
+  notifications Notification[]
+}
+
+// Humanitarian organizations using the platform
+model Organization {
+  id          Int              @id @default(autoincrement())
+  name        String // Official organization name
+  description String? // Mission statement or focus areas
+  address     String? // Headquarters location
+  type        OrganizationType @default(IMPLEMENTER)
+  codeAcces   String?          @unique // Code d'invitation
+  status      OrgStatus        @default(active) // Control d'access a l'organisation
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  // RELATIONSHIP ANALYSIS:
+  // An organization can have multiple user profiles (staff members)
+  userProfiles UserProfile[]
+
+  // An organization can manage multiple projects
+  projects Project[]
+
+  // An organization can receive multiple notifications
+  notifications Notification[]
+}
+
+// Humanitarian projects containing interventions
+model Project {
+  id          Int       @id @default(autoincrement())
+  title       String // Project title
+  description String? // Detailed objectives
+  startDate   DateTime? // Planned commencement
+  endDate     DateTime? // Expected completion
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // RELATIONSHIP ANALYSIS:
+  // Ownership (must be a user from the same organization)
+  projectOwnerId Int
+  projectOwner   UserProfile @relation(fields: [projectOwnerId], references: [id], name: "ProjectOwner")
+
+  // Each project belongs to exactly one organization
+  organizationId Int
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  // A project can contain multiple interventions
+  interventions Intervention[]
+}
+
+// Humanitarian actions implemented in specific zones
+model Intervention {
+  id            Int                @id @default(autoincrement())
+  title         String // Short descriptive title
+  description   String? // Detailed implementation plan
+  status        InterventionStatus // Current progress state
+  priorityLevel PriorityLevel      @default(medium) // Urgency classification
+  needs         String? // Free-text needs assessment
+  tags          String? // Categorization keywords
+  startDate     DateTime? // Actual start timestamp
+  endDate       DateTime? // Actual completion timestamp
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  // RELATIONSHIP ANALYSIS:
+  // Each intervention belongs to exactly one project
+  projectId Int
+  project   Project @relation(fields: [projectId], references: [id])
+
+  // Each intervention targets exactly one geographical zone
+  zoneId Int
+  zone   Zone @relation(fields: [zoneId], references: [id])
+
+  // An intervention can have multiple file attachments
+  attachments Attachment[]
+
+  // An intervention can track multiple performance indicators
+  indicators Indicator[]
+
+  // An intervention can generate multiple notifications
+  notifications Notification[]
+}
+
+model Zone {
+  id                 Int                 @id @default(autoincrement())
+  name               String // Location name (village, camp name)
+  type               ZoneType // Classification 
+  priorityLevel      PriorityLevel       @default(medium) // Current need level
+  securityLevel      SecurityLevel       @default(unknown) // Niveau de sécurité
+  accessibility      AccessibilityStatus @default(unknown) // État d'accessibilité
+  mainNeeds          String[] // Besoins principaux (tableau)
+  affectedPopulation Int? // Estimation de la population affectée (optionnel)
+  imageUrl           String?             @default("/images/zones/default.jpg")
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // RELATIONSHIP ANALYSIS:
+  // A zone can be targeted by multiple interventions
+  interventions Intervention[]
+
+  // A zone can be referenced in multiple notifications
+  notifications Notification[]
+}
+
+// Files attached to interventions or user profiles
+model Attachment {
+  id        Int      @id @default(autoincrement())
+  fileURL   String // Storage system URL
+  fileName  String? // Original upload name
+  createdAt DateTime @default(now())
+
+  // RELATIONSHIP ANALYSIS:
+  // Each attachment belongs to exactly one intervention
+  interventionId Int
+  intervention   Intervention @relation(fields: [interventionId], references: [id])
+
+  // Each attachment is uploaded by exactly one user
+  uploadedById Int
+  uploadedBy   UserProfile @relation(fields: [uploadedById], references: [id])
+}
+
+// Measurable outcomes of humanitarian interventions
+model Indicator {
+  id    Int     @id @default(autoincrement())
+  name  String // Metric name (e.g., "People reached")
+  value Float // Quantitative measurement
+  unit  String? // Unit of measurement (e.g., "households")
+
+  // RELATIONSHIP ANALYSIS:
+  // Each indicator tracks exactly one intervention's progress
+  interventionId Int
+  intervention   Intervention @relation(fields: [interventionId], references: [id])
+}
+
+// System communication messages
+model Notification {
+  id        Int              @id @default(autoincrement())
+  type      NotificationType // Message category
+  title     String // Short header
+  message   String // Detailed content
+  isRead    Boolean          @default(false) // View status
+  createdAt DateTime         @default(now())
+
+  // RELATIONSHIP ANALYSIS (all are optional relation):
+  // A notification can target a specific user
+  userId Int?
+  user   UserProfile? @relation(fields: [userId], references: [id])
+
+  // Or target an entire organization
+  organizationId Int?
+  organization   Organization? @relation(fields: [organizationId], references: [id])
+
+  // Can reference a specific intervention
+  interventionId Int?
+  intervention   Intervention? @relation(fields: [interventionId], references: [id])
+
+  // Can reference a specific geographical zone
+  zoneId Int?
+  zone   Zone? @relation(fields: [zoneId], references: [id])
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Consultations médicales",
+    "value": 3240,
+    "unit": "patients",
+    "interventionId": 1
+  },
+  {
+    "name": "Enfants dépistés MAS",
+    "value": 560,
+    "unit": "enfants",
+    "interventionId": 2
+  },
+  {
+    "name": "Abris construits",
+    "value": 120,
+    "unit": "abris",
+    "interventionId": 3
+  },
+  {
+    "name": "Chirurgies effectuées",
+    "value": 88,
+    "unit": "opérations",
+    "interventionId": 4
+  },
+  {
+    "name": "Personnel formé",
+    "value": 25,
+    "unit": "agents",
+    "interventionId": 5
+  },
+  {
+    "name": "Consultations générales",
+    "value": 1450,
+    "unit": "patients",
+    "interventionId": 6
+  },
+  {
+    "name": "Kits NFI distribués",
+    "value": 500,
+    "unit": "kits",
+    "interventionId": 7
+  },
+  {
+    "name": "Ménages servis",
+    "value": 2100,
+    "unit": "ménages/mois",
+    "interventionId": 8
+  },
+  {
+    "name": "Repas scolaires servis",
+    "value": 32000,
+    "unit": "repas",
+    "interventionId": 9
+  }
+]

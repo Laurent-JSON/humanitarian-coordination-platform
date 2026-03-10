@@ -1,0 +1,65 @@
+[
+  {
+    "fileURL": "i1.jpg",
+    "fileName": "Rapport_CliniqueMobile_Drodro.pdf",
+    "interventionId": 1,
+    "uploadedById": 3
+  },
+  {
+    "fileURL": "i2.jpg",
+    "fileName": "Photos_Chirurgie_Bunia.jpg",
+    "interventionId": 2,
+    "uploadedById": 3
+  },
+  {
+    "fileURL": "i3.jpg",
+    "fileName": "Resultats_Depistage_Tchomia.pdf",
+    "interventionId": 3,
+    "uploadedById": 5
+  },
+
+  {
+    "fileURL": "i4.jpg",
+    "fileName": "Liste_Beneficiaires_NFI.xlsx",
+    "interventionId": 4,
+    "uploadedById": 1
+  },
+  {
+    "fileURL": "i5.jpg",
+    "fileName": "Plan_Abris_Komanda.pdf",
+    "interventionId": 5,
+    "uploadedById": 1
+  },
+  {
+    "fileURL": "i6.jpg",
+    "fileName": "Activites_Enfants_Fataki.jpg",
+    "interventionId": 6,
+    "uploadedById": 2
+  },
+
+  {
+    "fileURL": "i7.jpg",
+    "fileName": "Distribution_Vivres_Blukwa.pdf",
+    "interventionId": 7,
+    "uploadedById": 4
+  },
+  {
+    "fileURL": "i8.jpg",
+    "fileName": "Rapport_Cantines_Nyankunde.pdf",
+    "interventionId": 8,
+    "uploadedById": 4
+  },
+
+  {
+    "fileURL": "i9.jpg",
+    "fileName": "Rapport_Forage_Gina.pdf",
+    "interventionId": 9,
+    "uploadedById": 8
+  },
+  {
+    "fileURL": "i10.jpg",
+    "fileName": "Liste_Participants_Formation.jpg",
+    "interventionId": 10,
+    "uploadedById": 8
+  }
+]

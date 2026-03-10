@@ -1,0 +1,51 @@
+[
+  {
+    "name": "Protection des personnes déplacées à Drodro",
+    "description": "Fourniture d'assistance juridique et psychosociale aux personnes déplacées.",
+    "startDate": "2023-02-01T00:00:00Z",
+    "endDate": "2023-12-31T00:00:00Z",
+    "organizationId": 1
+  },
+  {
+    "name": "Réponse multisectorielle dans le site de Fataki",
+    "description": "Intervention intégrée incluant abris, NFI, et WASH.",
+    "startDate": "2023-06-15T00:00:00Z",
+    "endDate": "2024-06-14T00:00:00Z",
+    "organizationId": 1
+  },
+  {
+    "name": "Soutien aux survivants de VBG à Bunia",
+    "description": "Appui médical et psychosocial aux femmes et enfants victimes de violences.",
+    "startDate": "2022-10-01T00:00:00Z",
+    "endDate": "2023-09-30T00:00:00Z",
+    "organizationId": 1
+  },
+  {
+    "name": "Clinique mobile Drodro",
+    "description": "Déploiement régulier d'une clinique mobile pour consultations générales et d'urgence.",
+    "startDate": "2023-01-10T00:00:00Z",
+    "endDate": "2023-12-31T00:00:00Z",
+    "organizationId": 2
+  },
+  {
+    "name": "Chirurgies spécialisées Bunia",
+    "description": "Chirurgies de guerre et traumatologie dans les zones de conflit.",
+    "startDate": "2023-03-05T00:00:00Z",
+    "endDate": "2024-03-04T00:00:00Z",
+    "organizationId": 2
+  },
+  {
+    "name": "Distribution de vivres Blukwa",
+    "description": "Distribution alimentaire mensuelle aux déplacés internes du site de Blukwa.",
+    "startDate": "2023-04-01T00:00:00Z",
+    "endDate": "2024-03-31T00:00:00Z",
+    "organizationId": 3
+  },
+  {
+    "name": "Appui nutritionnel Nyankunde",
+    "description": "Programme de nutrition pour enfants souffrant de malnutrition aiguë sévère.",
+    "startDate": "2023-07-01T00:00:00Z",
+    "endDate": "2024-06-30T00:00:00Z",
+    "organizationId": 3
+  }
+]

@@ -1,0 +1,29 @@
+# dependencies
+node_modules
+client/node_modules
+server/node_modules
+
+# build outputs
+dist
+build
+client/dist
+server/dist
+
+# environment variables
+.env
+.env.local
+client/.env
+client/.env.local
+server/.env
+
+# vite cache
+client/.vite
+
+# logs
+npm-debug.log
+yarn-error.log
+pnpm-debug.log
+
+# operating system files
+.DS_Store
+Thumbs.db

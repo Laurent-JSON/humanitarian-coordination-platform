@@ -1,0 +1,212 @@
+[
+  {
+    "userCredentialId": 1,
+    "fullName": "Henri Lokamba",
+    "phone": "+243817654300",
+    "address": "Bunia, ONU",
+    "organizationId": 1
+  },
+  {
+    "userCredentialId": 2,
+    "fullName": "Sophie Masika",
+    "phone": "+243899887701",
+    "address": "Zone Aviation, Bunia",
+    "organizationId": 1
+  },
+  {
+    "userCredentialId": 3,
+    "fullName": "Jacques Mumbere",
+    "phone": "+243811223302",
+    "address": "Base MSF, Nyakasanza",
+    "organizationId": 1
+  },
+  {
+    "userCredentialId": 4,
+    "fullName": "Dr. Amina Katsuva",
+    "phone": "+243844556703",
+    "address": "MSF Coordination, Bunia",
+    "organizationId": 2
+  },
+  {
+    "userCredentialId": 5,
+    "fullName": "Luc Bahati",
+    "phone": "+243899998704",
+    "address": "MSF Djugu",
+    "organizationId": 2
+  },
+  {
+    "userCredentialId": 6,
+    "fullName": "Eric Balume",
+    "phone": "+243811112705",
+    "address": "Logistique MSF",
+    "organizationId": 2
+  },
+  {
+    "userCredentialId": 7,
+    "fullName": "Chantal Mungoma",
+    "phone": "+243812345700",
+    "address": "DRC Coordination",
+    "organizationId": 3
+  },
+  {
+    "userCredentialId": 8,
+    "fullName": "Florence Kavira",
+    "phone": "+243812345701",
+    "address": "Protection DRC",
+    "organizationId": 3
+  },
+  {
+    "userCredentialId": 9,
+    "fullName": "Didier Kambale",
+    "phone": "+243812345702",
+    "address": "DRC Irumu",
+    "organizationId": 3
+  },
+  {
+    "userCredentialId": 10,
+    "fullName": "Roger Paluku",
+    "phone": "+243812345703",
+    "address": "OCHA Bunia",
+    "organizationId": 4
+  },
+  {
+    "userCredentialId": 11,
+    "fullName": "Sarah Mbuyi",
+    "phone": "+243812345704",
+    "address": "OCHA Info Desk",
+    "organizationId": 4
+  },
+  {
+    "userCredentialId": 12,
+    "fullName": "David Nzanzu",
+    "phone": "+243812345705",
+    "address": "OCHA Coordination",
+    "organizationId": 4
+  },
+  {
+    "userCredentialId": 13,
+    "fullName": "Mireille Mukendi",
+    "phone": "+243812345706",
+    "address": "UNHCR Finance Office",
+    "organizationId": 1
+  },
+  {
+    "userCredentialId": 14,
+    "fullName": "Fiston Kavusa",
+    "phone": "+243812345707",
+    "address": "MSF Admin 2",
+    "organizationId": 2
+  },
+  {
+    "userCredentialId": 15,
+    "fullName": "Nadine Bisimwa",
+    "phone": "+243812345708",
+    "address": "MSF Nurse Station",
+    "organizationId": 2
+  },
+  {
+    "userCredentialId": 16,
+    "fullName": "Pascal Mateso",
+    "phone": "+243812345709",
+    "address": "DRC Bureau",
+    "organizationId": 3
+  },
+  {
+    "userCredentialId": 17,
+    "fullName": "Jean Mumbere",
+    "phone": "+243812345710",
+    "address": "DRC Gender Team",
+    "organizationId": 3
+  },
+  {
+    "userCredentialId": 18,
+    "fullName": "Gertrude Banza",
+    "phone": "+243812345711",
+    "address": "OCHA Admin 2",
+    "organizationId": 4
+  },
+  {
+    "userCredentialId": 19,
+    "fullName": "Augustin Lukusa",
+    "phone": "+243812345712",
+    "address": "OCHA Logistics",
+    "organizationId": 4
+  },
+  {
+    "userCredentialId": 20,
+    "fullName": "Esther Wabire",
+    "phone": "+243812345713",
+    "address": "OCHA Reports",
+    "organizationId": 4
+  },
+  {
+    "userCredentialId": 21,
+    "fullName": "Alain Mulonda",
+    "phone": "+243812345714",
+    "address": "UNHCR Officer 1",
+    "organizationId": 1
+  },
+  {
+    "userCredentialId": 22,
+    "fullName": "Sylvie Kandolo",
+    "phone": "+243812345715",
+    "address": "UNHCR Officer 2",
+    "organizationId": 1
+  },
+  {
+    "userCredentialId": 23,
+    "fullName": "Bertin Ngeleza",
+    "phone": "+243812345716",
+    "address": "UNHCR Support Team",
+    "organizationId": 1
+  },
+  {
+    "userCredentialId": 24,
+    "fullName": "Emmanuel Katembo",
+    "phone": "+243812345717",
+    "address": "MSF Supervisor",
+    "organizationId": 2
+  },
+  {
+    "userCredentialId": 25,
+    "fullName": "Jeanne Mavivi",
+    "phone": "+243812345718",
+    "address": "MSF Nutrition",
+    "organizationId": 2
+  },
+  {
+    "userCredentialId": 26,
+    "fullName": "Michel Bashizi",
+    "phone": "+243812345719",
+    "address": "DRC WASH",
+    "organizationId": 3
+  },
+  {
+    "userCredentialId": 27,
+    "fullName": "Patricia Kasereka",
+    "phone": "+243812345720",
+    "address": "DRC Monitoring",
+    "organizationId": 3
+  },
+  {
+    "userCredentialId": 28,
+    "fullName": "Alida Kombe",
+    "phone": "+243812345721",
+    "address": "OCHA Admin Level 3",
+    "organizationId": 4
+  },
+  {
+    "userCredentialId": 29,
+    "fullName": "Daniel Kalume",
+    "phone": "+243812345722",
+    "address": "OCHA Field Team",
+    "organizationId": 4
+  },
+  {
+    "userCredentialId": 30,
+    "fullName": "Christine Kavubu",
+    "phone": "+243812345723",
+    "address": "OCHA Support Services",
+    "organizationId": 4
+  }
+]

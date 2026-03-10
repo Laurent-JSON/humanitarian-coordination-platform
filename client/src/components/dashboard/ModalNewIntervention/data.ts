@@ -1,0 +1,111 @@
+// Mock zone data
+export const mockZones = [
+  {
+    id: 1,
+    name: "Zone A - North",
+    type: "community",
+    priorityLevel: "critical",
+    imageUrl: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+  },
+  {
+    id: 2,
+    name: "Zone B - West",
+    type: "community",
+    priorityLevel: "high",
+    imageUrl: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+  },
+  {
+    id: 3,
+    name: "Site Alpha",
+    type: "site",
+    priorityLevel: "medium",
+    imageUrl: "https://picsum.photos/id/1015/500/300",
+  },
+  {
+    id: 4,
+    name: "Camp Gamma",
+    type: "camp",
+    priorityLevel: "low",
+    imageUrl: "https://picsum.photos/id/1016/500/300",
+  },
+  {
+    id: 5,
+    name: "Zone C - East",
+    type: "community",
+    priorityLevel: "critical",
+    imageUrl: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+  },
+  {
+    id: 6,
+    name: "Site Beta",
+    type: "site",
+    priorityLevel: "high",
+    imageUrl: "https://picsum.photos/id/1018/500/300",
+  },
+  {
+    id: 7,
+    name: "Camp Delta",
+    type: "camp",
+    priorityLevel: "medium",
+    imageUrl: "https://picsum.photos/id/1019/500/300",
+  },
+  {
+    id: 8,
+    name: "Zone D - South",
+    type: "community",
+    priorityLevel: "low",
+    imageUrl: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+  },
+  {
+    id: 9,
+    name: "Site Epsilon",
+    type: "site",
+    priorityLevel: "critical",
+    imageUrl: "https://picsum.photos/id/1020/500/300",
+  },
+  {
+    id: 10,
+    name: "Camp Zeta",
+    type: "camp",
+    priorityLevel: "high",
+    imageUrl: "https://picsum.photos/id/1021/500/300",
+  },
+  {
+    id: 11,
+    name: "Zone E - Central",
+    type: "community",
+    priorityLevel: "medium",
+    imageUrl: "https://images.unsplash.com/photo-1433838552652-f9a46b332c40?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+  },
+  {
+    id: 12,
+    name: "Site Omega",
+    type: "site",
+    priorityLevel: "low",
+    imageUrl: "https://picsum.photos/id/1022/500/300",
+  },
+  {
+    id: 13,
+    name: "Camp Theta",
+    type: "camp",
+    priorityLevel: "critical",
+    imageUrl: "https://picsum.photos/id/1023/500/300",
+  },
+  {
+    id: 14,
+    name: "Zone F - Northwest",
+    type: "community",
+    priorityLevel: "high",
+    imageUrl: "https://images.unsplash.com/photo-1470004914212-05527e49370b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+  },
+  {
+    id: 15,
+    name: "Site Iota",
+    type: "site",
+    priorityLevel: "medium",
+    imageUrl: "https://picsum.photos/id/1024/500/300",
+  },
+];
+
+
+export const ZONE_TYPES = ["site", "camp", "community"];

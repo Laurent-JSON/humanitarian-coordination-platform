@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Site de déplacés de Drodro",
+    "type": "site",
+    "coords": { "x": 30.308333, "y": 1.953333 },
+    "createdAt": "2022-11-10T00:00:00Z",
+    "updatedAt": "2023-05-15T00:00:00Z"
+  },
+  {
+    "name": "Site de déplacés de Tché",
+    "type": "site",
+    "coords": { "x": 30.466667, "y": 1.983333 },
+    "createdAt": "2022-10-18T00:00:00Z",
+    "updatedAt": "2023-06-08T00:00:00Z"
+  },
+  {
+    "name": "Site de déplacés de Zumbe",
+    "type": "site",
+    "coords": { "x": 30.316667, "y": 1.766667 },
+    "createdAt": "2022-10-05T00:00:00Z",
+    "updatedAt": "2023-04-30T00:00:00Z"
+  },
+  {
+    "name": "Camp de déplacés de Bunia (Site Aviation)",
+    "type": "camp",
+    "coords": { "x": 30.233056, "y": 1.565833 },
+    "createdAt": "2023-01-15T00:00:00Z",
+    "updatedAt": "2023-06-20T00:00:00Z"
+  },
+  {
+    "name": "Camp de déplacés de Blukwa",
+    "type": "camp",
+    "coords": { "x": 30.133333, "y": 1.866667 },
+    "createdAt": "2023-01-10T00:00:00Z",
+    "updatedAt": "2023-06-15T00:00:00Z"
+  },
+  {
+    "name": "Camp de déplacés de Gina",
+    "type": "camp",
+    "coords": { "x": 30.250000, "y": 1.800000 },
+    "createdAt": "2023-02-20T00:00:00Z",
+    "updatedAt": "2023-07-10T00:00:00Z"
+  },
+  {
+    "name": "Village de retour de Komanda",
+    "type": "community",
+    "coords": { "x": 30.583333, "y": 1.933333 },
+    "createdAt": "2023-02-05T00:00:00Z",
+    "updatedAt": "2023-07-18T00:00:00Z"
+  },
+  {
+    "name": "Communauté hôte de Tchomia",
+    "type": "community",
+    "coords": { "x": 30.283333, "y": 1.483333 },
+    "createdAt": "2021-08-01T00:00:00Z",
+    "updatedAt": "2023-04-10T00:00:00Z"
+  },
+  {
+    "name": "Communauté hôte de Bambu",
+    "type": "community",
+    "coords": { "x": 30.350000, "y": 1.566667 },
+    "createdAt": "2021-09-05T00:00:00Z",
+    "updatedAt": "2023-04-15T00:00:00Z"
+  },
+  {
+    "name": "Village de retour de Linga",
+    "type": "community",
+    "coords": { "x": 30.400000, "y": 1.650000 },
+    "createdAt": "2023-01-30T00:00:00Z",
+    "updatedAt": "2023-06-25T00:00:00Z"
+  }
+]

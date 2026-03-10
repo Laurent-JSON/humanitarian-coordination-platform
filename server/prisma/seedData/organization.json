@@ -1,0 +1,23 @@
+[
+  {
+    "name": "UNHCR",
+    "description": "United Nations High Commissioner for Refugees",
+    "address": "Avenue des Nations Unies, Bunia"
+  },
+  {
+    "name": "MSF",
+    "description": "Médecins Sans Frontières",
+    "address": "Quartier Nyakasanza, Bunia"
+  },
+  {
+    "name": "DRC",
+    "description": "Danish Refugee Council",
+    "address": "Quartier Mbunya, Bunia"
+  },
+  {
+    "name": "OCHA",
+    "description": "Office for the Coordination of Humanitarian Affairs",
+    "address": "Complexe ONU, Bunia",
+    "type": "COORDINATOR"
+  }
+]
